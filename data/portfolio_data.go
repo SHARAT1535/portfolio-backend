@@ -149,3 +149,44 @@ func GetBlogs() []models.BlogPost {
 		},
 	}
 }
+
+// GetTryHackMe returns baseline TryHackMe statistics and completed learning areas.
+func GetTryHackMe() models.TryHackMeStats {
+	return models.TryHackMeStats{
+		Ranking:           "Top 6%",
+		League:            "Bronze League",
+		CapabilityScore:   46,
+		YearlyEvents:      406,
+		Streak:            "5 Days",
+		StreakSub:         "Highest Streak: 47 Days",
+		QuestionsAnswered: 954,
+		Tools: []string{
+			"Nmap",
+			"Wireshark",
+			"Burp Suite",
+			"Hydra",
+			"Linux",
+			"Windows",
+			"Developer Tools",
+		},
+		CompletedAreas: []models.TryHackMeArea{
+			{
+				Title:       "Pre Security",
+				Tag:         "Path Completed",
+				Description: "Foundational cybersecurity, networking fundamentals, web mechanics, and Linux/Windows essentials.",
+			},
+			{
+				Title:       "Offensive Security",
+				Tag:         "Rooms Completed",
+				Description: "Enumeration, web application testing, brute-force tooling, and exploitation fundamentals.",
+			},
+			{
+				Title:       "Defensive Security",
+				Tag:         "Rooms Completed",
+				Description: "Traffic inspection with Wireshark, threat detection basics, and defensive hardening concepts.",
+			},
+		},
+		BadgeScriptURL: "https://tryhackme.com/badge/t/17f7874266cbfe3ea9c1a631d7c66c4c2b77c04a04b5f790a449a44a93ccd486a21a5ac9ec72f1b41fc51047d6372a7c?theme=dark",
+		LiveSynced:     false,
+	}
+}

@@ -59,8 +59,9 @@ func RootHandler(w http.ResponseWriter, r *http.Request) {
 			"GET  /api/profile":  "Developer profile, bio and contact info",
 			"GET  /api/skills":   "Technical skills & proficiencies",
 			"GET  /api/projects": "Detailed project showcases",
-			"GET  /api/blogs":    "Published articles & walkthroughs",
-			"POST /api/contact":  "Submit contact inquiry (JSON or Form)",
+			"GET  /api/blogs":     "Published articles & walkthroughs",
+			"GET  /api/tryhackme": "TryHackMe live stats, paths, and tools",
+			"POST /api/contact":   "Submit contact inquiry (JSON or Form)",
 			"POST /api/auth/login": "Admin authentication",
 		},
 	}

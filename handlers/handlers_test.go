@@ -131,3 +131,40 @@ func TestAuthFlow(t *testing.T) {
 		t.Fatalf("expected 401 for bad login, got %d", badRR.Code)
 	}
 }
+
+func TestTryHackMeHandler(t *testing.T) {
+	// Test HTTP handler with fallback data (no external network call)
+	h := NewTryHackMeHandler()
+	h.badgeURL = ""
+
+	req := httptest.NewRequest(http.MethodGet, "/api/tryhackme", nil)
+	rr := httptest.NewRecorder()
+	h.ServeHTTP(rr, req)
+
+	if rr.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d", rr.Code)
+	}
+
+	var stats models.TryHackMeStats
+	if err := json.NewDecoder(rr.Body).Decode(&stats); err != nil {
+		t.Fatalf("failed to decode response: %v", err)
+	}
+	if stats.Ranking == "" || len(stats.Tools) == 0 {
+		t.Fatalf("expected baseline TryHackMe data, got %+v", stats)
+	}
+
+	// Test live badge payload parser directly
+	mockBody := `document.write("<div class=\"badge\"><span>52</span> Top 4% <span>9 days</span></div>");`
+	if !parseBadgeResponse(mockBody, &stats) {
+		t.Fatalf("expected parseBadgeResponse to succeed")
+	}
+	if stats.Ranking != "Top 4%" {
+		t.Fatalf("expected Top 4%%, got %s", stats.Ranking)
+	}
+	if stats.Streak != "9 Days" {
+		t.Fatalf("expected 9 Days, got %s", stats.Streak)
+	}
+	if stats.CapabilityScore != 52 {
+		t.Fatalf("expected score 52, got %d", stats.CapabilityScore)
+	}
+}

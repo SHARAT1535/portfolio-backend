@@ -44,3 +44,26 @@ type Profile struct {
 	Location    string      `json:"location"`
 	SocialLinks SocialLinks `json:"social_links"`
 }
+
+// TryHackMeArea represents a completed TryHackMe learning path or room category.
+type TryHackMeArea struct {
+	Title       string `json:"title"`
+	Tag         string `json:"tag"`
+	Description string `json:"description"`
+}
+
+// TryHackMeStats holds TryHackMe profile statistics, tools, and completed areas.
+type TryHackMeStats struct {
+	Ranking           string          `json:"ranking"`
+	League            string          `json:"league"`
+	CapabilityScore   int             `json:"capability_score"`
+	YearlyEvents      int             `json:"yearly_events"`
+	Streak            string          `json:"streak"`
+	StreakSub         string          `json:"streak_sub"`
+	QuestionsAnswered int             `json:"questions_answered"`
+	Tools             []string        `json:"tools"`
+	CompletedAreas    []TryHackMeArea `json:"completed_areas"`
+	BadgeScriptURL    string          `json:"badge_script_url"`
+	LiveSynced        bool            `json:"live_synced"`
+	UpdatedAt         string          `json:"updated_at,omitempty"`
+}

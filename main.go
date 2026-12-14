@@ -23,6 +23,7 @@ func main() {
 	// Handlers
 	contactHandler := handlers.NewContactHandler(cfg)
 	authHandler := handlers.NewAuthHandler(cfg)
+	tryHackMeHandler := handlers.NewTryHackMeHandler()
 
 	// API Endpoints
 	mux.HandleFunc("/", handlers.RootHandler)
@@ -31,6 +32,7 @@ func main() {
 	mux.HandleFunc("/api/skills", handlers.SkillsHandler)
 	mux.HandleFunc("/api/projects", handlers.ProjectsHandler)
 	mux.HandleFunc("/api/blogs", handlers.BlogsHandler)
+	mux.Handle("/api/tryhackme", tryHackMeHandler)
 
 	mux.Handle("/api/contact", contactHandler)
 	mux.HandleFunc("/api/auth/login", authHandler.Login)
@@ -62,6 +64,7 @@ func main() {
 		fmt.Printf("  Skills endpoint:      http://localhost:%s/api/skills\n", cfg.Port)
 		fmt.Printf("  Projects endpoint:    http://localhost:%s/api/projects\n", cfg.Port)
 		fmt.Printf("  Blogs endpoint:       http://localhost:%s/api/blogs\n", cfg.Port)
+		fmt.Printf("  TryHackMe endpoint:   http://localhost:%s/api/tryhackme\n", cfg.Port)
 		fmt.Printf("  Contact endpoint:     POST http://localhost:%s/api/contact\n", cfg.Port)
 		fmt.Println("==================================================")
 
